@@ -1,1 +1,4 @@
-Upload all files at repository root, not the ZIP itself. Enable GitHub Pages main / root. Sign in with whitelisted Google account. Firestore collections: familyMembers and events. Holiday feed is best effort; CSV fallback is local to device. Religious dates must be confirmed and entered manually with lunar annual repeat. No analytics. Live authentication and sync not tested.
+家庭行事曆 V1.2
+六個檔案上傳至 GitHub 倉庫根目錄，覆蓋舊版。Firebase 設定及安全規則不變。
+固定節日依使用者提供農曆清單，含三官大帝、四季大典、除夕。非閏月重複；除夕取農曆新年前一天。天然古佛兩日獻5盤依末段清單；下元禮節未提供。未另行查證。
+Google 登入及同步尚未實測。政府假日自動來源可能失敗，CSV備援僅儲存在本機。
