@@ -1,0 +1,1 @@
+Upload all files at repository root, not the ZIP itself. Enable GitHub Pages main / root. Sign in with whitelisted Google account. Firestore collections: familyMembers and events. Holiday feed is best effort; CSV fallback is local to device. Religious dates must be confirmed and entered manually with lunar annual repeat. No analytics. Live authentication and sync not tested.
