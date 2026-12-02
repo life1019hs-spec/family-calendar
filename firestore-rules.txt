@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isFamily() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/familyMembers/$(request.auth.token.email));
+    }
+    function isElder() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'password'
+        && exists(/databases/$(database)/documents/elderViewers/$(request.auth.token.email));
+    }
+    match /familyMembers/{email} {
+      allow get: if isFamily() && request.auth.token.email == email;
+      allow list, write: if false;
+    }
+    match /elderViewers/{email} {
+      allow get: if isElder() && request.auth.token.email == email;
+      allow list, write: if false;
+    }
+    match /events/{eventId} {
+      allow read: if isFamily() || isElder();
+      allow create, update, delete: if isFamily();
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
