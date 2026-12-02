@@ -3,8 +3,8 @@
   "short_name": "家庭行事曆",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f8f4ee",
-  "theme_color": "#6c8c7c",
+  "background_color": "#fff9e9",
+  "theme_color": "#507a40",
   "icons": [
     {
       "src": "icon.png",
